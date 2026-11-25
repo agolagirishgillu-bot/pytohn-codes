@@ -65,8 +65,8 @@ while running:
 
     if not won:
         keys = pygame.key.get_pressed()
-        x_change = (keys[pygame.K_RIGHT] -keys[pygame.K_LEFT]) * MOVEMENT_SPEED
-        y_change = (keys[pygame.K_DOWN] - keys[pygame.K_UP]) * MOVEMENT_SPEED
+        x_change = (keys[pygame.K_RIGHT]-keys[pygame.K_LEFT]) * MOVEMENT_SPEED
+        y_change = (keys[pygame.K_DOWN]-keys[pygame.K_UP]) * MOVEMENT_SPEED
         sprite1.move(x_change, y_change)
 
         if sprite1.rect.colliderect(sprite2.rect or sprite3.rect or sprite4.rect):
@@ -75,13 +75,10 @@ while running:
         if sprite1.rect.colliderect(sprite3.rect):
             all_sprites.remove(sprite3)
 
-        if  sprite1.rect.colliderect(sprite4.rect):
+        if  sprite1.rect.colliderect(sprite4.rect): 
             all_sprites.remove(sprite4)
 
             won=True
-
-    
-
 
     screen.blit(background_image, (0, 0))
     all_sprites.draw(screen)
