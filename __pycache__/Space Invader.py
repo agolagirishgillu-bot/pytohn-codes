@@ -63,8 +63,8 @@ txt_x=10
 txt_y=10
 
 def show_score(x,y):
-    scr=fnt.render('Score :', +str(scr),True,255,255,255)
-    screen.blit(scr,(x,y))
+    score=fnt.render('Score :', +str(score),True,255,255,255)
+    screen.blit(score,(x,y))
 
 def game_over():
     over_txt=fnt.render('Game Over',True,(255,255,255))
@@ -117,7 +117,39 @@ while run:
             player_position_x=max(0,min(screen_height-64)) 
 
             for i in range(num_enmy):
-                if enmy_y > 340:
+                if enmy_y[i]> 340:
                     for j in range(num_enmy):
+                        enmy_y[j] >2000
+                        game_over()
 
-                        
+                        break
+
+
+                enmy_x[i]+=enmyx_chng[i]
+
+                if enmy_x[i] <0 or enmy_x[i] >= screen_width-64:
+                    enmyx_chng[i] *=-1
+                    enmy_x[i]+=enmyx_chng[i]
+
+                if collision(enmy_x[i],enmy_y[i],bllt_x,bllt_start_y):
+                    bllt_start_y=player_position_y
+                    bllt_state='ready'
+
+                    score+=1
+                    enmy_x[i]=random.randint(0, screen_width-64)
+                    enmy_y[i]=random.randint(enmy_start_min_y,enmy_start_max_y)
+
+                    enmy=enmy(enmy_y[i],enmy_x[i],i)
+
+                if bllt_start_y<=0:
+                    bllt_start_y=player_position_y
+                    bllt_state='ready'
+                elif bllt_state=='fire':
+                    fire_bullet(bllt_start_y,bllt_x)
+                    bllt_start_y-=bllt_y_chng
+
+
+                    playerimg(player_position_y,player_position_x)
+                    show_score(txt_x,txt_y)
+
+                    pygame.display.update()
