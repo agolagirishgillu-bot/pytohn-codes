@@ -28,4 +28,3 @@ name_lbl.pack()
 name_entry.pack()
 btn.pack()
 text_box.pack()
-
