@@ -149,4 +149,5 @@ while running:
     player(playerX, playerY)
     show_score(textX, textY)
     show_health(txtx,txty)
+    hi=1
     pygame.display.update()
