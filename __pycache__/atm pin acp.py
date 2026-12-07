@@ -20,7 +20,7 @@ def confirm_pin():
     else:
         message = (
             "Hello " + account_name +
-            "\nYour ATM PIN has been set successfully.")
+            "Your ATM PIN has been set successfully.")
         message_box.insert(END, message)
  
 keypad_frame = Frame(master=root,relief=SUNKEN,borderwidth=2)
