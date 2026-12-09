@@ -1,12 +1,11 @@
 from tkinter import *
-import random
+from tkinter import messagebox
 
 root=Tk()
 root.geometry('300x300')
 root.title('Virus Scanning')
 
 def scanning():
-    a1=Label(text='Yuor system is safe!',fg='green')
     a=messagebox.showwarning(random.choice['Alert Virus was detected!',a1])
     print(a)
     
