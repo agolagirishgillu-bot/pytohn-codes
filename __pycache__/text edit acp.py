@@ -21,9 +21,7 @@ def open_file():
 	window.title(f"Codingal's Text Editor - {filepath}")
 
 def save_file():
-	filepath = asksaveasfilename(
-		defaultextension="txt",
-		filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")],)
+	filepath = asksaveasfilename(defaultextension="txt",filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")],)
 	if not filepath:
 		return
 	with open(filepath, "w") as output_file:
@@ -31,8 +29,8 @@ def save_file():
 		output_file.write(text)
 	window.title(f"Codingal's Text Editor - {filepath}")
 
-txt_edit = Text(window)
-fr_buttons = Frame(window, relief=RAISED, bd=2)
+txt_edit = Text()
+fr_buttons = Frame( relief=RAISED, bd=2)
 btn_open = Button(fr_buttons, text="Open", command=open_file)
 btn_save = Button(fr_buttons, text="Save As...", command=save_file)
 
