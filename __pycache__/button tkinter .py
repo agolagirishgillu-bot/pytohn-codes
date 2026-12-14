@@ -12,9 +12,8 @@ name_entry = Entry()
 
 def display():
 	name = name_entry.get()
-	global message
-	message = "Welcome to the Application! \nToday's date is: "
-	greet = "Hello "+name+"\n"
+	message = "Welcome to the Application! Today's date is: "
+	greet = "Hello "+name
 	text_box.insert(END, greet)
 	text_box.insert(END, message)
 	text_box.insert(END, date.today())
